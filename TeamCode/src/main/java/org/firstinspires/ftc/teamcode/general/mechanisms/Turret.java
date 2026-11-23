@@ -86,13 +86,49 @@ public class Turret {
             LLResult result = limelight.getLatestResult();
             if (result != null && result.isValid()) {
                 for (LLResultTypes.FiducialResult fiducial : result.getFiducialResults()) {
-                    if (fiducial.getFiducialId() == 11) { // Hedef ID 11 ise
-                        double tx = fiducial.getTargetXDegrees(); // Kameradaki anlık sapma
 
-                        // O an odometrinin hesapladığı tahmini açı ile gerçek tx arasındaki farkı
-                        // kalibrasyon offset'i olarak kaydediyoruz.
-                        visionCorrectionOffset += tx;
-                        break;
+                    if (alliance == Alliance.RED && robotY < Y_THRESHOLD){ // kırmızı için 70 in altı
+                        if (fiducial.getFiducialId() == 35) { // Hedef ID 35 ise
+                            double tx = fiducial.getTargetXDegrees(); // Kameradaki anlık sapma
+
+                            // O an odometrinin hesapladığı tahmini açı ile gerçek tx arasındaki farkı
+                            // kalibrasyon offset'i olarak kaydediyoruz.
+                            visionCorrectionOffset += tx;
+                            break;
+                        }
+                    }
+
+                    else if (alliance == Alliance.RED && robotY > Y_THRESHOLD){ // kırmızı için 70 üzeri
+                        if (fiducial.getFiducialId() == 31) { // Hedef ID 31 ise
+                            double tx = fiducial.getTargetXDegrees(); // Kameradaki anlık sapma
+
+                            // O an odometrinin hesapladığı tahmini açı ile gerçek tx arasındaki farkı
+                            // kalibrasyon offset'i olarak kaydediyoruz.
+                            visionCorrectionOffset += tx;
+                            break;
+                        }
+                    }
+
+                    else if (alliance == Alliance.BLUE && robotY > Y_THRESHOLD){ // mavi için 70 üzeri
+                        if (fiducial.getFiducialId() == 43) { // Hedef ID 43 ise
+                            double tx = fiducial.getTargetXDegrees(); // Kameradaki anlık sapma
+
+                            // O an odometrinin hesapladığı tahmini açı ile gerçek tx arasındaki farkı
+                            // kalibrasyon offset'i olarak kaydediyoruz.
+                            visionCorrectionOffset += tx;
+                            break;
+                        }
+                    }
+
+                    else if (alliance == Alliance.BLUE && robotY < Y_THRESHOLD){ // mavi için 70 in altı
+                        if (fiducial.getFiducialId() == 39) { // Hedef ID 39 ise
+                            double tx = fiducial.getTargetXDegrees(); // Kameradaki anlık sapma
+
+                            // O an odometrinin hesapladığı tahmini açı ile gerçek tx arasındaki farkı
+                            // kalibrasyon offset'i olarak kaydediyoruz.
+                            visionCorrectionOffset += tx;
+                            break;
+                        }
                     }
                 }
             }
@@ -142,5 +178,13 @@ public class Turret {
         turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         turretMotor.setPower(0.0);
+    }
+
+    public void turretHeadingReset(boolean reset){
+        if (reset){
+            turretMotor.setTargetPosition(0);
+            turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            turretMotor.setPower(0.5);
+        }
     }
 }
