@@ -12,20 +12,20 @@ public class IntakeAndTransfer {
     private Servo flowerServoRight;
 
     public IntakeAndTransfer(HardwareMap hardwareMap) {
-        intakeDcMotor = hardwareMap.get(DcMotor.class, "intake");
+        intakeDcMotor = hardwareMap.get(DcMotor.class, "intake");  // TODO
         intakeDcMotor.setDirection(DcMotorSimple.Direction.FORWARD);
         intakeDcMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         intakeDcMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        transferDcMotor = hardwareMap.get(DcMotor.class, "transfer");
+        transferDcMotor = hardwareMap.get(DcMotor.class, "transfer"); // TODO
         transferDcMotor.setDirection(DcMotorSimple.Direction.FORWARD);
         transferDcMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         transferDcMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        flowerServoLeft = hardwareMap.get(Servo.class, "intake_rampa_sol");
+        flowerServoLeft = hardwareMap.get(Servo.class, "intake_rampa_sol"); // TODO
         flowerServoLeft.setDirection(Servo.Direction.REVERSE);
 
-        flowerServoRight = hardwareMap.get(Servo.class, "intake_rampa_sag");
+        flowerServoRight = hardwareMap.get(Servo.class, "intake_rampa_sag"); // TODO
         //flowerServoRight.setDirection(Servo.Direction.REVERSE);
     }
 
@@ -46,12 +46,12 @@ public class IntakeAndTransfer {
         }
 
         if (rampa) {
-            flowerServoLeft.setPosition(0.46);
-            flowerServoRight.setPosition(0.46);
+            flowerServoLeft.setPosition(0.46); // TODO
+            flowerServoRight.setPosition(0.46); // TODO
         }
         else {
-            flowerServoLeft.setPosition(0);
-            flowerServoRight.setPosition(0);
+            flowerServoLeft.setPosition(0); // TODO
+            flowerServoRight.setPosition(0); // TODO
         }
     }
 }

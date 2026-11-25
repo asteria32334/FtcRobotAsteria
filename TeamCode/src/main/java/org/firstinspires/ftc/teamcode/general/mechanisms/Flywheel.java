@@ -7,7 +7,7 @@ public class Flywheel {
     private DcMotorEx flywheelMotor;
 
     // REV HD Hex motor max RPM değeri
-    private static final double MAX_RPM = 6000.0;
+    private static final double MAX_RPM = 6000.0; // TODO
 
     // --- TURRET İLE AYNI SAHA HEDEF KOORDİNATLARI (İNÇ CİNSİNDEN) ---
     private static final double Y_THRESHOLD = 70.75;
@@ -30,7 +30,7 @@ public class Flywheel {
     private static final double BLUE_TARGET_2_Y = 84.95;
 
     public Flywheel(HardwareMap hardwareMap) {
-        flywheelMotor = hardwareMap.get(DcMotorEx.class, "flywheel");
+        flywheelMotor = hardwareMap.get(DcMotorEx.class, "flywheel"); // TODO
         flywheelMotor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
         flywheelMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         flywheelMotor.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.FLOAT);
@@ -71,11 +71,11 @@ public class Flywheel {
         double targetRpm;
 
         // Mesafeye göre hedef RPM tablosu (Saha testlerine göre ayarlayabilirsin)
-        if (distanceInches < 40.0) {
+        if (distanceInches < 40.0) { // TODO
             targetRpm = 2500.0;
-        } else if (distanceInches < 80.0) {
+        } else if (distanceInches < 80.0) {  // TODO
             targetRpm = 4000.0;
-        } else {
+        } else {  // TODO
             targetRpm = 5500.0;
         }
 

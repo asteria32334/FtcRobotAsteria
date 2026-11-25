@@ -10,9 +10,9 @@ public class Turret {
     private DcMotor turretMotor;
     private Limelight3A limelight;
 
-    private static final double TICKS_PER_DEGREE = 4.0; // Dişli oranınız
-    private static final double MIN_ANGLE = -90.0; // saat yönünün tersi -
-    private static final double MAX_ANGLE = 90.0; // saat yönü +
+    private static final double TICKS_PER_DEGREE = 4.0; // Dişli oranınız  // TODO
+    private static final double MIN_ANGLE = -90.0; // saat yönünün tersi -  // TODO
+    private static final double MAX_ANGLE = 90.0; // saat yönü +  // TODO
 
     private double visionCorrectionOffset = 0.0;
 
@@ -40,14 +40,14 @@ public class Turret {
     private static final double BLUE_TARGET_2_Y = 84.95; // Örn: Mavi tarafın rakip yarısındaki hedef
 
     public Turret(HardwareMap hardwareMap) {
-        turretMotor = hardwareMap.get(DcMotor.class, "turret_motor");
+        turretMotor = hardwareMap.get(DcMotor.class, "turret_motor"); // TODO
         turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         turretMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        limelight = hardwareMap.get(Limelight3A.class, "limelight");
+        limelight = hardwareMap.get(Limelight3A.class, "limelight"); // TODO
         limelight.start();
-        limelight.pipelineSwitch(0);
+        limelight.pipelineSwitch(0); // TODO
     }
 
     /**
@@ -88,7 +88,7 @@ public class Turret {
                 for (LLResultTypes.FiducialResult fiducial : result.getFiducialResults()) {
 
                     if (alliance == Alliance.RED && robotY < Y_THRESHOLD){ // kırmızı için 70 in altı
-                        if (fiducial.getFiducialId() == 35) { // Hedef ID 35 ise
+                        if (fiducial.getFiducialId() == 35) { // Hedef ID 35 ise // TODO
                             double tx = fiducial.getTargetXDegrees(); // Kameradaki anlık sapma
 
                             // O an odometrinin hesapladığı tahmini açı ile gerçek tx arasındaki farkı
@@ -99,7 +99,7 @@ public class Turret {
                     }
 
                     else if (alliance == Alliance.RED && robotY > Y_THRESHOLD){ // kırmızı için 70 üzeri
-                        if (fiducial.getFiducialId() == 31) { // Hedef ID 31 ise
+                        if (fiducial.getFiducialId() == 31) { // Hedef ID 31 ise // TODO
                             double tx = fiducial.getTargetXDegrees(); // Kameradaki anlık sapma
 
                             // O an odometrinin hesapladığı tahmini açı ile gerçek tx arasındaki farkı
@@ -110,7 +110,7 @@ public class Turret {
                     }
 
                     else if (alliance == Alliance.BLUE && robotY > Y_THRESHOLD){ // mavi için 70 üzeri
-                        if (fiducial.getFiducialId() == 43) { // Hedef ID 43 ise
+                        if (fiducial.getFiducialId() == 43) { // Hedef ID 43 ise // TODO
                             double tx = fiducial.getTargetXDegrees(); // Kameradaki anlık sapma
 
                             // O an odometrinin hesapladığı tahmini açı ile gerçek tx arasındaki farkı
@@ -121,7 +121,7 @@ public class Turret {
                     }
 
                     else if (alliance == Alliance.BLUE && robotY < Y_THRESHOLD){ // mavi için 70 in altı
-                        if (fiducial.getFiducialId() == 39) { // Hedef ID 39 ise
+                        if (fiducial.getFiducialId() == 39) { // Hedef ID 39 ise // TODO
                             double tx = fiducial.getTargetXDegrees(); // Kameradaki anlık sapma
 
                             // O an odometrinin hesapladığı tahmini açı ile gerçek tx arasındaki farkı
