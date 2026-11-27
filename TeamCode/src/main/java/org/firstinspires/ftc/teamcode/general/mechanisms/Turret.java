@@ -156,7 +156,7 @@ public class Turret {
         // Motora komutu gönder
         turretMotor.setTargetPosition((int) targetTicks);
         turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-        turretMotor.setPower(0.5);
+        turretMotor.setPower(1);
     }
 
     public void setPower(double power) {
@@ -184,7 +184,7 @@ public class Turret {
         if (reset){
             turretMotor.setTargetPosition(0);
             turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-            turretMotor.setPower(0.5);
+            turretMotor.setPower(1);
         }
     }
 }

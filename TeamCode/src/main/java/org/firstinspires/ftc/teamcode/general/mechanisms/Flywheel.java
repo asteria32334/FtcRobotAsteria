@@ -8,6 +8,7 @@ public class Flywheel {
 
     // REV HD Hex motor max RPM değeri
     private static final double MAX_RPM = 6000.0; // TODO
+    private static final double TICKS_PER_REV = 28; // TODO Örnek olarak 1:1 motor için standart değer
 
     // --- TURRET İLE AYNI SAHA HEDEF KOORDİNATLARI (İNÇ CİNSİNDEN) ---
     private static final double Y_THRESHOLD = 70.75;
@@ -83,7 +84,9 @@ public class Flywheel {
         double powerCommand = targetRpm / MAX_RPM;
         powerCommand = Math.max(0.0, Math.min(1.0, powerCommand));
 
-        flywheelMotor.setPower(powerCommand);
+        double targetTicksPerSecond = (targetRpm / 60.0) * TICKS_PER_REV;
+
+        flywheelMotor.setVelocity(targetTicksPerSecond);
     }
 
     public void stop() {

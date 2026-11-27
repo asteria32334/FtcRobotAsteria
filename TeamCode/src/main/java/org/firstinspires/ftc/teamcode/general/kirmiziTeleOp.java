@@ -106,10 +106,10 @@ public class kirmiziTeleOp extends OpMode {
         }
 
         // INTAKE in ne zaman çalışacağını ve transferin ne zaman çalışacağını komutlama
-        intakeAndTransfer.intakeAndTransfer(forward > 0 || gamepad1.left_trigger > 0, gamepad1.right_bumper, gamepad1.left_bumper);
+        intakeAndTransfer.intakeAndTransfer(forward > 0 || gamepad1.left_trigger > 0,gamepad1.right_trigger > 0, gamepad1.left_bumper);
 
         // FLYWHEEL tuş ataması
-        if (gamepad1.right_trigger > 0) {
+        if (gamepad1.right_bumper) {
             // FLYWHEEL robot konumu ve ittifak rengi verisi verme
             updateFlywheel.updateFlywheel(robotX, robotY, Flywheel.Alliance.RED);
         }
@@ -118,7 +118,7 @@ public class kirmiziTeleOp extends OpMode {
         }
 
         // TURRET acil konum kitleme tuş ve basılmışlık kontrolü ataması
-        if (gamepad1.bWasReleased()) {
+        if (gamepad1.yWasReleased()) {
             isEmergencyStopped = !isEmergencyStopped;
         }
         // TURRET emergency stop durumunda konumu kontrolü
@@ -133,7 +133,7 @@ public class kirmiziTeleOp extends OpMode {
         }
 
         //LIFT için veri göndferimi
-        if (gamepad1.yWasReleased()){ // a ya basılmış mı kontrolü
+        if (gamepad1.bWasReleased()){ // a ya basılmış mı kontrolü
             if (!flowerRamp){
                 stateLift += 1; // state i değiştirme
                 liftAndGrip.setLiftTargetPosition(stateLift); // state i aktarma
